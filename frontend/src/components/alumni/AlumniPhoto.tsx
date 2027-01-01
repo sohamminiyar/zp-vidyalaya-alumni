@@ -7,6 +7,7 @@ interface AlumniPhotoProps {
   fullName: string
   className?: string
   priority?: boolean
+  variant?: 'portrait' | 'avatar'
 }
 
 export function AlumniPhoto({
@@ -14,6 +15,7 @@ export function AlumniPhoto({
   fullName,
   className,
   priority = false,
+  variant = 'portrait',
 }: AlumniPhotoProps) {
   const [failed, setFailed] = useState(false)
   const resolvedUrl = !failed ? getAlumniPhotoUrl(photoPath) : null
@@ -22,7 +24,10 @@ export function AlumniPhoto({
   return (
     <div
       className={cn(
-        'aspect-[4/5] w-full overflow-hidden bg-[#ECEBE6]',
+        'overflow-hidden bg-[#ECEBE6]',
+        variant === 'avatar'
+          ? 'h-14 w-14 shrink-0 rounded-full ring-2 ring-line/70'
+          : 'aspect-[4/5] w-full',
         className,
       )}
     >
