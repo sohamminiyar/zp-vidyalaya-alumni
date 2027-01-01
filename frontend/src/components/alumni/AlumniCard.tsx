@@ -3,17 +3,17 @@ import { ArrowRight, GraduationCap, MapPin, Phone } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { AlumniPhoto } from '@/components/alumni/AlumniPhoto'
+import { WhatsAppLink } from '@/components/common/WhatsAppLink'
+import { getTelHref, splitPhoneNumbers } from '@/utils/phone'
 import type { AlumniDirectoryEntry } from '@/types/alumni'
 
 interface AlumniCardProps {
   alumni: AlumniDirectoryEntry
 }
 
-function sanitizeTelHref(phone: string): string {
-  return `tel:${phone.replace(/[^\d+]/g, '')}`
-}
-
 export function AlumniCard({ alumni }: AlumniCardProps) {
+  const phoneNumbers = alumni.phone ? splitPhoneNumbers(alumni.phone) : []
+  const primaryPhone = phoneNumbers[0] ?? null
   const hasDetails = Boolean(
     alumni.location || alumni.phone || alumni.qualification,
   )
@@ -81,20 +81,23 @@ export function AlumniCard({ alumni }: AlumniCardProps) {
               </div>
             )}
 
-            {alumni.phone && (
-              <div className="flex items-center gap-2">
-                <Phone
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-accent"
-                />
-                <dd>
-                  <a
-                    href={sanitizeTelHref(alumni.phone)}
-                    className="font-medium text-primary hover:text-secondary hover:underline"
-                  >
-                    {alumni.phone}
-                  </a>
-                </dd>
+            {primaryPhone && (
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Phone
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-accent"
+                  />
+                  <dd className="truncate">
+                    <a
+                      href={getTelHref(primaryPhone)}
+                      className="font-medium text-primary hover:text-secondary hover:underline"
+                    >
+                      {alumni.phone}
+                    </a>
+                  </dd>
+                </div>
+                <WhatsAppLink phone={primaryPhone} fullName={alumni.full_name} />
               </div>
             )}
 

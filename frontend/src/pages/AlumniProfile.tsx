@@ -19,12 +19,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { SetupNotice } from '@/components/common/SetupNotice'
 import { EmptyState } from '@/components/common/EmptyState'
 import { AlumniPhoto } from '@/components/alumni/AlumniPhoto'
+import { WhatsAppLink } from '@/components/common/WhatsAppLink'
+import { getTelHref, splitPhoneNumbers } from '@/utils/phone'
 import { getAlumniById } from '@/services/alumni.service'
 import { isSupabaseConfigured } from '@/services/supabase'
-
-function sanitizeTelHref(phone: string): string {
-  return `tel:${phone.replace(/[^\d+]/g, '')}`
-}
 
 export function AlumniProfile() {
   const { id } = useParams<{ id: string }>()
@@ -161,18 +159,28 @@ export function AlumniProfile() {
                     <div className="flex items-start gap-2.5">
                       <Phone
                         aria-hidden="true"
-                        className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
+                        className="mt-1 h-4 w-4 shrink-0 text-secondary"
                       />
-                      <div>
+                      <div className="space-y-1.5">
                         <dt className="sr-only">Phone</dt>
-                        <dd>
-                          <a
-                            href={sanitizeTelHref(person.phone)}
-                            className="font-medium text-secondary hover:text-primary hover:underline"
+                        {splitPhoneNumbers(person.phone).map((num) => (
+                          <dd
+                            key={num}
+                            className="flex flex-wrap items-center gap-2.5"
                           >
-                            {person.phone}
-                          </a>
-                        </dd>
+                            <a
+                              href={getTelHref(num)}
+                              className="font-medium text-secondary hover:text-primary hover:underline"
+                            >
+                              {num}
+                            </a>
+                            <WhatsAppLink
+                              phone={num}
+                              fullName={person.full_name}
+                              showLabel
+                            />
+                          </dd>
+                        ))}
                       </div>
                     </div>
                   )}
