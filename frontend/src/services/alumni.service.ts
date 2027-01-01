@@ -47,6 +47,21 @@ export async function getPublishedAlumniCount(): Promise<number> {
   return count ?? 0
 }
 
+export async function getFeaturedAlumni(
+  limit = 3,
+): Promise<AlumniDirectoryEntry[]> {
+  const client = requireClient()
+  const { data, error } = await client
+    .from(ALUMNI_DIRECTORY_VIEW)
+    .select('*')
+    .order('photo_path', { ascending: false, nullsFirst: false })
+    .order('passing_year', { ascending: true, nullsFirst: false })
+    .limit(limit)
+
+  if (error) throw new Error(error.message)
+  return (data ?? []) as AlumniDirectoryEntry[]
+}
+
 export async function getAlumniList(
   params: AlumniFilterParams = {},
 ): Promise<PaginatedAlumniResult> {
