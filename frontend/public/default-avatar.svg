@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none" role="img" aria-label="Default alumni avatar">
+  <rect width="320" height="320" fill="#ECEBE6"/>
+  <circle cx="160" cy="122" r="54" fill="#C9CCD0"/>
+  <path d="M64 282C64 228.981 106.981 186 160 186C213.019 186 256 228.981 256 282V320H64V282Z" fill="#C9CCD0"/>
+</svg>
